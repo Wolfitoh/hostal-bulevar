@@ -1,0 +1,12 @@
+<div>
+  <div class="flex items-center justify-center h-full">
+    <mat-spinner *ngIf="loading$" class="my-10"></mat-spinner>
+  </div>
+  <div *ngIf="rooms$ && !loading$">
+    <div class="flex flex-wrap py-4 px-2 overflow-hidden">
+      <div class="xl:w-1/5 lg:w-1/4 sm:w-2/4 w-full" *ngFor="let item of rooms$">
+        <app-list-rooms-item [room]="item"></app-list-rooms-item>
+      </div>
+    </div>
+  </div>
+</div>

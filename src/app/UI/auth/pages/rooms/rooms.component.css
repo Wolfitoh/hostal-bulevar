@@ -1,0 +1,11 @@
+mat-drawer {
+    background-color: #FEFCE8;
+}
+
+@media (max-width: 640px) {
+    .boton-flotante {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

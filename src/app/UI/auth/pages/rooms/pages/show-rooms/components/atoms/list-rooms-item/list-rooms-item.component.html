@@ -1,0 +1,21 @@
+<div class="animate__animated animate__pulse card my-2 mx-4" (click)="openModal()">
+  <div class="card-image"
+    [ngStyle]="{'background-image': 'linear-gradient(to bottom, #ec489a75, #cf5692d7),url('+room.photo+')'}">
+    <div class="content hidden mt-3 text-center">
+      <p class="text-xl font-semibold"> {{ 'N° ' + room.id}}</p>
+      <p class="">
+        {{room.description}}
+      </p>
+      <app-card-room-button [room]="room"></app-card-room-button>
+    </div>
+  </div>
+  <div class="card-description items-center w-full justify-between content-between">
+    <div class="w-full">
+
+      <app-state [state]="room.state"></app-state>
+      <p class="text-body">{{room.description_short}}</p>
+    </div>
+    <p class="text-title">{{'N° ' +room.id}}</p>
+  </div>
+
+</div>

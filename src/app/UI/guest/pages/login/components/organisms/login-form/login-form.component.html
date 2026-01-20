@@ -1,0 +1,81 @@
+<div>
+  <app-login-form-header></app-login-form-header>
+  <form [formGroup]="loginForm" class="px-3" #formDirective="ngForm" novalidate (ngSubmit)="onSubmit(formDirective)">
+
+    <app-alert-error *ngIf="error$" [error]='error$'></app-alert-error>
+
+    <mat-form-field class="relative w-full mb-3 text-gray-900 field" appearance="fill">
+      <mat-label>Usuario</mat-label>
+      <input color="accent" type="text" matInput formControlName="usuario" [errorStateMatcher]="matcher"
+        placeholder="Ingresar usuario">
+      <mat-icon matPrefix class="my-icon" [ngClass]="{
+          'text-gray-500' : this.loginForm.get('usuario')?.pristine || true, 
+          'text-red-500' : this.loginForm.get('usuario')?.touched && this.loginForm.get('usuario')?.errors || this.loginForm.get('usuario')?.dirty && this.loginForm.get('usuario')?.errors, 
+          'text-pink-600' : !this.loginForm.get('usuario')?.errors
+          }">
+        account_circle</mat-icon>
+      <mat-hint>Campo requerido (*)</mat-hint>
+      <mat-error *ngIf="this.loginForm.get('usuario')?.errors?.['required']">
+        Usuario obligatorio
+      </mat-error>
+      <mat-error
+        *ngIf="this.loginForm.get('usuario')?.errors?.['minlength'] && !this.loginForm.get('usuario')?.errors?.['required']">
+        Ingresar mínimo 3 caracteres
+      </mat-error>
+      <mat-error
+        *ngIf="this.loginForm.get('usuario')?.errors?.['maxlength'] && !this.loginForm.get('usuario')?.errors?.['required']">
+        Máximo 16 caracteres
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="relative w-full mb-3 text-gray-800" appearance="fill">
+      <mat-label>Contraseña</mat-label>
+      <input matInput formControlName="contrasena" [type]="showPassword ? 'text' : 'password'" autocomplete="off"
+        name="password">
+      <mat-icon matPrefix class="my-icon" [ngClass]="{
+          'text-gray-500' : this.loginForm.get('contrasena')?.pristine || true, 
+          'text-red-500' : this.loginForm.get('contrasena')?.touched && this.loginForm.get('contrasena')?.errors || this.loginForm.get('contrasena')?.dirty && this.loginForm.get('contrasena')?.errors, 
+          'text-pink-600' : !this.loginForm.get('contrasena')?.errors
+          }">
+        lock</mat-icon>
+      <mat-icon class="text-pink-700" matSuffix (click)="showPassword = !showPassword">
+        {{showPassword?'visibility_off':'visibility'}}
+      </mat-icon>
+      <mat-hint>Campo requerido (*)</mat-hint>
+      <mat-error *ngIf="this.loginForm.get('contrasena')?.errors?.['required']">
+        Contraseña obligatoria
+      </mat-error>
+      <mat-error
+        *ngIf="this.loginForm.get('contrasena')?.errors?.['minlength'] && !this.loginForm.get('contrasena')?.errors?.['required']">
+        Mínimo 6 caracteres
+      </mat-error>
+      <mat-error
+        *ngIf="this.loginForm.get('contrasena')?.errors?.['maxlength'] && !this.loginForm.get('contrasena')?.errors?.['required']">
+        Máximo 16 caracteres
+      </mat-error>
+    </mat-form-field>
+
+    <div class="md:block hidden">
+      <label class="inline-flex items-center cursor-pointer">
+        <input id="customCheckLogin" type="checkbox"
+          class="form-checkbox border-0 rounded text-blueGray-700 ml-1 w-5 h-5 ease-linear transition-all duration-150" />
+        <span class="ml-2 text-[13px] font-semibold text-gray-700">
+          Recordar
+        </span>
+      </label>
+    </div>
+
+    <div class="flex justify-center items-center">
+      <div *ngIf="loading$" class="load-row">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <button #submitButton *ngIf="!loading$" color="primary" class="text-gray-900" mat-raised-button type="submit"
+        [disabled]="loginForm.invalid && error$ == null">
+        Ingresar
+      </button>
+    </div>
+  </form>
+</div>

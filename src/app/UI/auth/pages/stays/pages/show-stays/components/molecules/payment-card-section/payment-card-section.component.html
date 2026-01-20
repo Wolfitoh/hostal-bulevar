@@ -1,0 +1,29 @@
+<div>
+  <p class="font-semibold text-gray-700 text-[16px]">Datos de pago:</p>
+  <div class="flex">
+    <section class="w-2/6">
+      <img class="mx-auto imagen-login h-40" src="assets/img/payment.png" alt="Imagen del panel">
+    </section>
+    <div class="w-4/6" *ngIf="stay.payment != null; else elseBlock">
+      <p class="text-[15px] text-gray-600">Pagado el
+        {{stay.payment.date |
+        date: 'EEEE, d MMMM, y'}}
+      </p>
+      <div class="leading-3">
+        <p><b>ID: </b>{{stay.payment.id}}</p>
+        <p><b>Monto: </b>S/. {{stay.payment.amount}}</p>
+        <p><b>Tipo de pago: </b>{{stay.payment.type.name }}</p>
+      </div>
+    </div>
+    <ng-template #elseBlock>
+      <div>
+        <p>Esta estancia aún no ha sido pagada</p>
+        <button (click)="payStay()"
+          class="bg bg-green-700 py-2 px-3 rounded-full hover:bg-green-900 shadow-lg shadow-green-400 text-white">
+          <i class="fa-solid fa-money-bill"></i>
+          Pagar
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,107 @@
+<div>
+  <div *ngIf="showModal" #modal [ngClass]="{'animate__animated animate__bounceIn': showModal}"
+    class="overflow-x-hidden overflow-y-auto p-2 fixed inset-0 z-50 outline-none focus:outline-none justify-center items-center flex">
+    <div class="relative xl:w-4/12 lg:w-7/12 sm:w-11/12 w-full my-auto">
+      <!--content-->
+      <div class="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+        <!--header-->
+        <div
+          class="form-edit flex items-start text-left justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+          <div class="">
+            <span class="text-[24px] font-semibold text-white">Modificar producto</span>
+            <p class="text-xs text-white  font-normal leading-3">Llene el formulario para modificar un producto.
+            </p>
+          </div>
+
+          <button
+            class="p-1 ml-2 bg-transparent border-0 text-white  float-right text-3xl leading-none font-semibold outline-none focus:outline-none"
+            (click)="toggleModal()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <!--body-->
+        <div class="flex-auto px-5 py-10 pt-0 text-gray-600 text-base">
+          <form [formGroup]="productForm" #formDirective="ngForm" novalidate (ngSubmit)="onSubmit(formDirective)">
+
+            <div class="mt-6">
+              <app-alert-error *ngIf="error$" [error]='error$'></app-alert-error>
+            </div>
+            <input formControlName="id" type="hidden">
+
+            <div class="flex flex-wrap mt-6">
+              <mat-form-field class="w-full" appearance="fill">
+                <mat-label>Nombre</mat-label>
+                <input type="text" matInput formControlName="name" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar nombres">
+                <mat-hint>Campo requerido (*)</mat-hint>
+                <mat-error *ngIf="this.productForm.get('name')?.errors?.['required']">
+                  Nombre obligatorio
+                </mat-error>
+                <mat-error
+                  *ngIf="this.productForm.get('name')?.errors?.['minlength'] && !this.productForm.get('name')?.errors?.['required']">
+                  Ingresar mínimo 3 caracteres
+                </mat-error>
+                <mat-error
+                  *ngIf="this.productForm.get('name')?.errors?.['maxlength'] && !this.productForm.get('name')?.errors?.['required']">
+                  Ingresar máximo 60 caracteres
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="flex flex-wrap mt-6">
+              <mat-form-field class="w-full pr-2" appearance="fill">
+                <mat-label>Descripción</mat-label>
+                <textarea matInput formControlName="description" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar Descripción"></textarea>
+                <mat-hint>Campo opcional</mat-hint>
+                <mat-error
+                  *ngIf="this.productForm.get('description')?.errors?.['maxlength'] && !this.productForm.get('description')?.errors?.['required']">
+                  Solo se pueden ingresar 300 caracteres como máximo
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="flex flex-wrap mt-6 pr-2">
+              <mat-form-field class="w-6/12 pr-2" appearance="fill">
+                <mat-label>Precio</mat-label>
+                <input type="number" matInput formControlName="price" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar Precio">
+                <mat-hint>Campo requerido (*)</mat-hint>
+                <mat-error *ngIf="this.productForm.get('price')?.errors?.['required']">
+                  Precio obligatorio
+                </mat-error>
+                <mat-error *ngIf="this.productForm.get('price')?.errors?.['pattern']">
+                  Ingrsar un formato de precio válido
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field class="w-6/12" appearance="fill">
+                <mat-label>Stock</mat-label>
+                <input type="number" matInput formControlName="stock" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar Stock">
+                <mat-hint>Campo requerido (*)</mat-hint>
+                <mat-error *ngIf="this.productForm.get('stock')?.errors?.['required']">
+                  Stock obligatorio
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="flex items-center justify-center pt-10">
+              <div *ngIf="updating$" class="load-row">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <button #submitButton *ngIf="!updating$" class="button-form-disabled" type="submit"
+                [ngClass]="{'button-form': !productForm.invalid}" [disabled]="productForm.invalid && error$ == null">
+                <span class="text">Guardar</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="showModal" class="opacity-25 fixed inset-0 z-40 bg-black"></div>
+</div>

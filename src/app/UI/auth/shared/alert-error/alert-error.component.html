@@ -1,0 +1,12 @@
+<div
+  class="animate__animated animate__bounceIn flex p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg dark:bg-red-200 dark:text-red-800"
+  [ngClass]="{'animate__bounceOut': !error }" role="alert">
+  <i class="fa-solid fa-xmark fa-shake w-5 h-5 mr-3 pt-1 bg-red-700 text-center rounded-full text-white"></i>
+  <div>
+    <span class="font-medium">Datos erroneos, porfavor tener en cuenta:</span>
+    <ul *ngFor="let error of error " class="mt-1.5 ml-4 text-red-700 list-disc list-inside">
+      <li>{{error}}</li>
+    </ul>
+  </div>
+
+</div>

@@ -1,0 +1,20 @@
+.active-circle {
+    background-color: #ffffff;
+    color: #ef5ea7;
+}
+
+.active-button {
+    background-color: #EC4899;
+    color: #ffffff;
+}
+
+.content-button:hover {
+    background-color: #EC4899a4;
+    border-radius: 1.5rem;
+    cursor: pointer;
+}
+
+.animation-icon {
+    --fa-animation-duration: 2s;
+    --fa-animation-delay: 1s;
+}

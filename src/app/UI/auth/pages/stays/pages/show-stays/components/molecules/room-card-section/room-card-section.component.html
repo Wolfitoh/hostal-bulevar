@@ -1,0 +1,21 @@
+<div>
+  <p class="font-semibold text-gray-700 text-[16px]">Datos de Habitación:</p>
+  <div class="flex">
+    <section class="w-2/6">
+      <img class="mx-auto imagen-login h-40" src="assets/img/room.png" alt="Imagen del panel">
+    </section>
+    <div class="w-4/6 grid grid-cols-2">
+      <div>
+        <p class="text-[15px] text-gray-600 font-semibold">Habitación N° {{room.id}}</p>
+        <p>{{room.description_short}}</p>
+        <p>{{room.description}}</p>
+      </div>
+
+      <div>
+        <p class="text-[15px] text-gray-600 font-semibold">Tarifas</p>
+        <p>S/. {{room.rate.rate_x_day}} por día</p>
+        <p>S/. {{room.rate.rate_x_hour}} por hora</p>
+      </div>
+    </div>
+  </div>
+</div>

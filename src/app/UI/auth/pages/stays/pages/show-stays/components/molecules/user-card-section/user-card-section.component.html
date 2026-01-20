@@ -1,0 +1,19 @@
+<div>
+  <p class="font-semibold text-gray-700 text-[16px]">Datos de Creación:</p>
+  <div class="flex">
+    <section class="w-2/6">
+      <img class="mx-auto imagen-login h-40" src="assets/img/user.png" alt="Imagen del panel">
+    </section>
+    <div class="w-4/6">
+      <p class="text-[15px] text-gray-600">Creado el
+        {{stay.createdAt |
+        date: 'EEEE, d MMMM, y'}}
+      </p>
+      <div class="leading-3">
+        <p><b>Creador: </b>{{stay.user.name + ' ' + stay.user.lastname}}</p>
+        <p><b>DNI: </b>{{stay.user.name + ' ' + stay.user.dni}}</p>
+        <p><b>Correo: </b>{{stay.user.name + ' ' + stay.user.email}}</p>
+      </div>
+    </div>
+  </div>
+</div>

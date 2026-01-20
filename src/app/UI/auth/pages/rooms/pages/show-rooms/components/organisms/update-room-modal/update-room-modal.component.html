@@ -1,0 +1,139 @@
+<div class="flex-auto pt-0 text-gray-600">
+  <div class="bg-pink-600 px-3 pt-5 pb-1">
+    <span class="text-[16px] text-white font-semibold">Modificar habitación</span>
+    <p class="text-xs font-normal text-white leading-4">Llene el formulario para modificar una nueva habitación al
+      sistema.
+    </p>
+
+  </div>
+  <div class="md:px-5 px-1 pt-3 pb-5">
+    <form [formGroup]="roomForm" #formDirective="ngForm" novalidate (ngSubmit)="onSubmit(formDirective)">
+      <div *ngIf="error$"
+        class="animate__animated animate__bounceIn flex p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg dark:bg-red-200 dark:text-red-800"
+        [ngClass]="{'animate__bounceOut': !error$ }" role="alert">
+        <i class="fa-solid fa-xmark fa-shake w-5 h-5 mr-3 pt-1 bg-red-700 text-center rounded-full text-white"></i>
+        <div>
+          <span class="font-medium">Datos erroneos, porfavor tener en cuenta:</span>
+          <ul *ngFor="let error of error$ " class="mt-1.5 ml-4 text-red-700 list-disc list-inside">
+            <li>{{error}}</li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="flex flex-wrap">
+        <div class="mb-3">
+          <mat-form-field class="w-full" appearance="outline">
+            <mat-label class="text-normal">Estado</mat-label>
+            <mat-select formControlName="state" [errorStateMatcher]="matcher">
+              <mat-option *ngFor="let state of stateRoom" [value]="state.value">
+                {{state.viewValue}}
+                <div class="float-right">
+                  <i class="fa-solid fa-circle mr-2" [ngClass]="{ 
+              'text-lime-500' : state.value=='Disponible',
+              'text-red-500' : state.value=='Ocupada',
+              'text-pink-500' : state.value=='Mantenimiento'
+              }"></i>
+                </div>
+              </mat-option>
+            </mat-select>
+            <mat-hint>Campo requerido (*)</mat-hint>
+            <mat-error *ngIf="this.roomForm.get('state')?.errors?.['required']">
+              Seleccionar un estado de habitación
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field class="sm:w-6/12 w-full sm:mt-0 mt-6 sm:pl-2" appearance="fill">
+          <mat-label>Descripción corta</mat-label>
+          <input type="text" matInput formControlName="description_short" [errorStateMatcher]="matcher"
+            placeholder="Ingresar descripción corta">
+          <mat-hint>Campo requerido (*)</mat-hint>
+          <mat-error *ngIf="this.roomForm.get('description_short')?.errors?.['required']">
+            Descripción corta obligatoria
+          </mat-error>
+          <mat-error
+            *ngIf="this.roomForm.get('description_short')?.errors?.['minlength'] && !this.roomForm.get('description_short')?.errors?.['required']">
+            Ingresar mínimo 3 caracteres
+          </mat-error>
+        </mat-form-field>
+        <mat-error
+          *ngIf="this.roomForm.get('description_short')?.errors?.['maxlength'] && !this.roomForm.get('description_short')?.errors?.['required']">
+          Ingresar máximo 40 caracteres
+        </mat-error>
+      </div>
+
+      <div class="flex flex-wrap mt-6">
+        <mat-form-field class="w-full pr-2" appearance="fill">
+          <mat-label>Descripción</mat-label>
+          <textarea matInput formControlName="description" [errorStateMatcher]="matcher"
+            placeholder="Ingresar descripción"></textarea>
+          <mat-hint>Campo opcional</mat-hint>
+          <mat-error *ngIf="this.roomForm.get('description')?.errors?.['required']">
+            Descripción obligatoria
+          </mat-error>
+          <mat-error
+            *ngIf="this.roomForm.get('description')?.errors?.['maxlength'] && !this.roomForm.get('description')?.errors?.['required']">
+            Ingresar máximo 2000 caracteres
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="flex flex-wrap mt-6">
+        <mat-form-field class="w-full pr-2" appearance="fill">
+          <mat-label>Observaciones</mat-label>
+          <textarea matInput formControlName="observations" [errorStateMatcher]="matcher"
+            placeholder="Ingresar observaciones"></textarea>
+          <mat-hint>Campo opcional</mat-hint>
+          <mat-error
+            *ngIf="this.roomForm.get('observations')?.errors?.['maxlength'] && !this.roomForm.get('observations')?.errors?.['required']">
+            Ingresar 2000 caracteres
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="flex flex-wrap mt-6 pr-2">
+        <mat-form-field class="w-6/12" appearance="fill">
+          <mat-label>Precio por hora</mat-label>
+          <input type="text" matInput formControlName="rate_x_hour" [errorStateMatcher]="matcher"
+            placeholder="Ingresar precio por hora">
+          <mat-hint>Campo requerido (*)</mat-hint>
+          <mat-error *ngIf="this.roomForm.get('rate_x_hour')?.errors?.['required']">
+            Precio por hora obligatorio
+          </mat-error>
+          <mat-error
+            *ngIf="this.roomForm.get('rate_x_hour')?.errors?.['pattern'] && !this.roomForm.get('rate_x_hour')?.errors?.['required']">
+            Ingresar un monto válido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="w-6/12 pl-2" appearance="fill">
+          <mat-label>Precio por día</mat-label>
+          <input type="text" matInput formControlName="rate_x_day" [errorStateMatcher]="matcher"
+            placeholder="Ingresar precio por día">
+          <mat-hint>Campo requerido (*)</mat-hint>
+          <mat-error *ngIf="this.roomForm.get('rate_x_day')?.errors?.['required']">
+            Precio por día obligatorio
+          </mat-error>
+          <mat-error
+            *ngIf="this.roomForm.get('rate_x_day')?.errors?.['pattern'] && !this.roomForm.get('rate_x_day')?.errors?.['required']">
+            Ingresar un monto válido
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+
+      <div class="flex justify-end items-end mt-5">
+        <div *ngIf="updating$" class="load-row">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <button #submitButton *ngIf="!updating$" class="button-form-disabled" type="submit"
+          [ngClass]="{'button-form': !roomForm.invalid}" [disabled]="roomForm.invalid && error$ != null">
+          <span class="text">Modificar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

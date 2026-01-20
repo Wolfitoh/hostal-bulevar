@@ -1,0 +1,12 @@
+<div>
+  <div [routerLink]="[item.url]" class="my-3.5 mx-4 rounded-3xl" routerLinkActive #route="routerLinkActive" [ngClass]="route.isActive
+              ? 'active-button'
+              : 'bg-transparent'">
+    <div class="py-0.5 px-1.5 flex items-center w-full content-button content-button:hover">
+      <i class="{{item.icon}} rounded-full text-lg text-center w-[33.65px] h-[33.65px] py-1 px-2 mr-3.5" [ngClass]="route.isActive
+              ? 'active-circle text-base fa-beat animation-icon'
+              : 'bg-transparent text-white'"></i>
+      <p class="pt-2.5 text-white" [ngClass]="{'font-semibold' : route.isActive}">{{item.label}}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,93 @@
+<div class="flex-auto px-5 pb-10 pt-5 text-gray-600">
+  <span class="text-[16px] text-gray-600 font-semibold w-full">Exportar datos</span>
+
+  <mat-form-field class="w-full" appearance="standard">
+    <mat-label>Buscar</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Ingrese lo que desea buscar" #input>
+  </mat-form-field>
+
+  <div class="flex gap-4">
+
+    <div class="flex">
+      <div class="w-full -mt-1">
+        <div class="mb-3">
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de inicio y fecha de fin</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+              <input [(ngModel)]="start_day" matStartDate placeholder="Start date">
+              <input [(ngModel)]="finish_day" matEndDate placeholder="End date">
+            </mat-date-range-input>
+            <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
+    <button class="text-pink-700 font-semibold underline" (click)="onSearch()">Filtrar</button>
+    <button class="text-red-700 font-semibold underline" (click)="cleanFilters()">Limpiar filtros</button>
+    <button class="text-green-700 font-semibold underline" (click)="exportToExcel()">Exportar a Excel</button>
+
+  </div>
+
+  <section class="example-container mat-elevation-z8" tabindex="0">
+    <table id="stays-table" mat-table [dataSource]="dataSource" matSortActive="state" matSortDirection="asc" matSort>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id" sticky>
+        <th mat-header-cell style="font-weight: 800;" *matHeaderCellDef mat-sort-header> ID </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element"> {{row.id}} </td>
+      </ng-container>
+
+      <!-- Descripción Column -->
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Descripción </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row">
+          {{row.description}}
+        </td>
+      </ng-container>
+
+      <!-- Type Column -->
+      <ng-container matColumnDef="type">
+        <th mat-header-cell style="font-weight: 800;" *matHeaderCellDef mat-sort-header> Tipo </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element"> {{row.type.name}}
+        </td>
+      </ng-container>
+      <!-- fecha Column -->
+      <ng-container matColumnDef="creacion">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Pago </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element"> {{row.createdAt |
+          date: 'd/M/y'}}
+        </td>
+      </ng-container>
+
+      <!-- Creador Column -->
+      <ng-container matColumnDef="creador">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Creador </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row"> {{row.user.name + ' '+
+          row.user.lastname}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="monto">
+        <th mat-header-cell style="font-weight: 800;" *matHeaderCellDef> Monto </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element">
+          S/. {{ row.monto | number}}
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- Row shown when there is no matching data. -->
+      <div *ngIf="dataSource.data.length > 0">
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            No hay resultados.
+          </td>
+        </tr>
+      </div>
+
+    </table>
+  </section>
+</div>

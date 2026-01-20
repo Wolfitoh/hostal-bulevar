@@ -1,0 +1,138 @@
+<div class="flex-auto pt-0 text-gray-600">
+  <div class="bg-pink-600 px-3 pt-5 pb-1">
+    <span class="text-[16px] text-white font-semibold">Registrar nueva estancia</span>
+    <p class="text-xs font-normal text-white leading-4">Llene el formulario para agregar una nueva estancia al
+      sistema.
+    </p>
+
+  </div>
+  <div class="md:px-5 px-1 pt-3 pb-5">
+    <form [formGroup]="stayForm" #formDirective="ngForm" novalidate (ngSubmit)="onSubmit(formDirective)">
+      <div *ngIf="error$"
+        class="animate__animated animate__bounceIn flex p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg dark:bg-red-200 dark:text-red-800"
+        [ngClass]="{'animate__bounceOut': !error$ }" role="alert">
+        <i class="fa-solid fa-xmark fa-shake w-5 h-5 mr-3 pt-1 bg-red-700 text-center rounded-full text-white"></i>
+        <div>
+          <span class="font-medium">Datos erroneos, porfavor tener en cuenta:</span>
+          <ul *ngFor="let error of error$ " class="mt-1.5 ml-4 text-red-700 list-disc list-inside">
+            <li>{{error}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap">
+        <div class="w-6/12 -mt-1">
+          <div class="mb-3">
+            <mat-form-field class="w-full pr-2" appearance="outline">
+              <mat-label class="text-normal">Habitación</mat-label>
+              <mat-select formControlName="room" [disabled]="activeRooms.length == 0">
+                <mat-option *ngFor="let room of activeRooms" [value]="room.id">
+                  {{room.id + ' - ' + room.description_short}}
+                </mat-option>
+              </mat-select>
+              <mat-hint>Campo requerido (*)</mat-hint>
+              <mat-error *ngIf="this.stayForm.get('room')?.errors?.['required']">
+                Seleccionar una habitación
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="w-6/12 -mt-1">
+          <div class="mb-3">
+            <mat-form-field class="w-full" appearance="outline">
+              <mat-label class="text-normal">Tipo de estancia</mat-label>
+              <mat-select formControlName="type">
+                <mat-option *ngFor="let type of typesStay" [value]="type.value">
+                  {{type.viewValue}}
+                </mat-option>
+              </mat-select>
+              <mat-hint>Campo requerido (*)</mat-hint>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex" *ngIf="this.stayForm.value.type == 2">
+        <div class="w-full -mt-1">
+          <div class="mb-3">
+            <mat-form-field appearance="outline">
+              <mat-label>Fecha de inicio y fecha de fin</mat-label>
+              <mat-date-range-input [rangePicker]="picker">
+                <input formControlName="start_day" matStartDate placeholder="Start date">
+                <input formControlName="finish_day" matEndDate placeholder="End date">
+              </mat-date-range-input>
+              <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+              <mat-error
+                *ngIf="this.stayForm.get('start_day')?.errors?.['required'] || this.stayForm.get('finish_day')?.errors?.['required']">
+                Seleccionar una fecha de inicio y fin
+              </mat-error>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap" *ngIf="this.stayForm.value.type == 1">
+        <mat-form-field *ngIf="this.stayForm.value.type" class="sm:w-6/12 w-full pr-2" appearance="outline">
+          <mat-label class="text-normal">Fecha de inicio</mat-label>
+          <input matInput formControlName="start_day" [ngxMatDatetimePicker]="picker" [errorStateMatcher]="matcher"
+            placeholder="Ingresar fecha de inicio">
+          <mat-datepicker-toggle matSuffix [for]="$any(picker)"></mat-datepicker-toggle>
+          <ngx-mat-datetime-picker #picker [showSpinners]="true" [showSeconds]="false" [stepHour]="1" [stepMinute]="1"
+            [stepSecond]="1" [touchUi]="false" [enableMeridian]="this.stayForm.value.type!=2"
+            [disableMinute]="this.stayForm.value.type==2" [hideTime]="this.stayForm.value.type==2">
+          </ngx-mat-datetime-picker>
+          <mat-hint>Campo requerido (*)</mat-hint>
+          <mat-error *ngIf="this.stayForm.get('start_day')?.errors?.['required']">
+            Seleccionar una fecha de inicio
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field *ngIf="this.stayForm.value.type" class="sm:w-6/12 w-full pr-2" appearance="outline">
+          <mat-label class="text-normal">Fecha de Fin</mat-label>
+          <input matInput formControlName="finish_day" [ngxMatDatetimePicker]="picker2" [errorStateMatcher]="matcher"
+            placeholder="Ingresar fecha de fin">
+          <mat-datepicker-toggle matSuffix [for]="$any(picker2)"></mat-datepicker-toggle>
+          <ngx-mat-datetime-picker #picker2 [showSpinners]="true" [showSeconds]="false" [stepHour]="1" [stepMinute]="1"
+            [stepSecond]="1" [touchUi]="false" [enableMeridian]="this.stayForm.value.type!=2"
+            [disableMinute]="this.stayForm.value.type==2" [hideTime]="this.stayForm.value.type==2">
+          </ngx-mat-datetime-picker>
+          <mat-hint>Campo requerido (*)</mat-hint>
+          <mat-error *ngIf="this.stayForm.get('finish_day')?.errors?.['required']">
+            Seleccionar una fecha de fin
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="flex flex-wrap mt-6">
+        <mat-form-field class="w-full pr-2" appearance="fill">
+          <mat-label>Observaciones</mat-label>
+          <textarea matInput formControlName="observations" [errorStateMatcher]="matcher"
+            placeholder="Ingresar observaciones"></textarea>
+          <mat-hint>Campo opcional</mat-hint>
+          <mat-error
+            *ngIf="this.stayForm.get('observations')?.errors?.['maxlength'] && !this.stayForm.get('observations')?.errors?.['required']">
+            Ingresar 400 caracteres
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+
+      <div class="flex justify-end items-end mt-5">
+        <div *ngIf="creating$" class="load-row">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <button #submitButton *ngIf="!creating$" class="button-form-disabled" type="submit"
+          [ngClass]="{'button-form': !stayForm.invalid}" [disabled]="stayForm.invalid && error$ == null">
+          <span class="text">Registrar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

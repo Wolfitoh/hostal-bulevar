@@ -1,0 +1,68 @@
+<div class="flex-auto pt-0 text-gray-600">
+  <div class="bg-green-600 px-3 pt-5 pb-1">
+    <span class="text-[16px] text-white font-semibold">Pagar estancia</span>
+    <p class="text-xs font-normal text-white leading-4">Llene el formulario para agregar una nueva estancia al
+      sistema.
+    </p>
+
+  </div>
+  <div class="md:px-5 px-1 pt-3 pb-5">
+    <form [formGroup]="payStayForm" #formDirective="ngForm" novalidate (ngSubmit)="onSubmit(formDirective)">
+      <div *ngIf="error$"
+        class="animate__animated animate__bounceIn flex p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg dark:bg-red-200 dark:text-red-800"
+        [ngClass]="{'animate__bounceOut': !error$ }" role="alert">
+        <i class="fa-solid fa-xmark fa-shake w-5 h-5 mr-3 pt-1 bg-red-700 text-center rounded-full text-white"></i>
+        <div>
+          <span class="font-medium">Datos erroneos, porfavor tener en cuenta:</span>
+          <ul *ngFor="let error of error$ " class="mt-1.5 ml-4 text-red-700 list-disc list-inside">
+            <li>{{error}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap">
+        <div class="w-full -mt-1">
+          <div class="mb-3">
+            <mat-form-field class="w-full" appearance="outline">
+              <mat-label class="text-normal">Tipo de pago</mat-label>
+              <mat-select [disabled]="typesPayment.length == 0" formControlName="type_payment">
+                <mat-option *ngFor="let type of typesPayment" [value]="type.id">
+                  {{ type.name }}
+                </mat-option>
+              </mat-select>
+              <mat-hint>Campo requerido (*)</mat-hint>
+              <mat-error *ngIf="this.payStayForm.get('type_payment')?.errors?.['required']">
+                Seleccionar un tipo de pago
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="w-full leading-3 text-center p-3 border border-green-500">
+          <p class="font-semibold">Fecha de inicio: <b class="font-light">{{stay.start_day |
+              date: 'EEEE, d MMMM, y, h:mm:ss a'}}</b></p>
+          <p>Fecha de fin: <b>{{stay.finish_day |
+              date: 'EEEE, d MMMM, y, h:mm:ss a'}}</b></p>
+          <p>Tarifa de estancia: <b>S/. {{ stay.isforDay ? stay.room.rate.rate_x_day + ' por día' :
+              stay.room.rate.rate_x_hour + ' por hora'}}</b></p>
+          <p>Monto a pagar: <b>S/. {{amount | number}}</b></p>
+        </div>
+      </div>
+
+      <div class="flex justify-center items-end mt-5">
+        <div *ngIf="paying$" class="load-row">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <button #submitButton *ngIf="!paying$" class="button-form-disabled" type="submit"
+          [ngClass]="{'button-form': !payStayForm.invalid}" [disabled]="payStayForm.invalid && error$ != null">
+          <span class="text">Pagar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

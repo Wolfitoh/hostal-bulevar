@@ -1,0 +1,26 @@
+.title-page {
+    animation: fadeIn;
+    /* referring directly to the animation's @keyframe declaration */
+    animation-duration: 1s;
+    /* don't forget to set a duration! */
+}
+
+.imagen-login {
+    animation: bounceIn;
+}
+
+.title-font {
+    font-family: 'rubik', 'arial', sans-serif;
+}
+
+mat-form-field {
+    font-size: 14.6px !important;
+}
+
+mat-hint {
+    font-size: 13px !important;
+}
+
+mat-error {
+    font-size: 13px !important;
+}

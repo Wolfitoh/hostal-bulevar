@@ -1,0 +1,151 @@
+.border-td {
+    border-bottom: white;
+    color: rgb(114, 113, 113);
+}
+
+table {
+    width: 100%;
+    background-color: white;
+}
+
+.block {
+    box-shadow: rgba(240, 46, 170, 0.4) 0px 5px, rgba(240, 46, 170, 0.3) 0px 10px, rgba(240, 46, 170, 0.2) 0px 15px, rgba(240, 46, 170, 0.1) 0px 20px, rgba(240, 46, 170, 0.05) 0px 25px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+table th {
+    font-weight: 700;
+    background-color: #ec489ac9;
+    color: rgb(248, 248, 248);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+table td {
+    color: rgb(74, 75, 74);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+@media (max-width: 640px) {
+    table {
+        td, th{
+        padding: 0 4px 0 4px;
+        font-size: 11.5px;
+        }
+    }
+
+}
+
+
+
+::ng-deep .mat-sort-header-content {
+    font-weight: 700;
+}
+
+::ng-deep .mat-sort-header-arrow {
+    color: #fff;
+}
+
+
+.mat-form-field {
+    font-size: 14px;
+    width: 100%;
+}
+
+.mat-column-id {
+    width: 10%;
+}
+
+.mat-column-name {
+    width: 20%;
+}
+
+.mat-column-description {
+    width: 25%;
+}
+
+.mat-column-price {
+    width: 15%;
+}
+
+.mat-column-stock {
+    width: 15%;
+}
+
+
+.mat-column-acciones {
+    width: 15%;
+}
+
+.th.mat-header-cell:last-of-type, td.mat-cell:last-of-type, td.mat-footer-cell:last-of-type{
+    padding-right: 14px;
+}
+
+.th.mat-header-cell:first-of-type, td.mat-cell:first-of-type, td.mat-footer-cell:first-of-type{
+    padding-left: 14px;
+}
+
+:host ::ng-deep .mat-sort-header-container {
+    display: flex;
+    justify-content: left;
+}
+
+th.mat-header-cell,
+td.mat-cell {
+    text-align: left;
+}
+
+.mat-sort-header-arrow {
+    color: rgb(243, 14, 14) !important;
+}
+
+::ng-deep .mat-menu-content{
+    background-color: rgba(255, 127, 127, 0.126);
+}
+
+::ng-deep .error-alert{
+    background: rgba(142, 49, 35, 0.966);
+    color: rgba(255, 255, 255, 0.873);
+    span{
+        font-weight: 600 !important;
+    }
+    div button{
+        background: rgba(78, 21, 19, 0.361) !important;
+    }
+  }
+  
+  ::ng-deep .error-alert div button span{
+    font-weight: bolder !important;
+    color: white;
+  }
+
+
+  ::ng-deep .success-alert{
+    background: rgba(106, 142, 35, 0.966);
+    color: rgba(255, 255, 255, 0.873);
+    span{
+        font-weight: 600 !important;
+    }
+    div button{
+        background: rgba(58, 78, 19, 0.361) !important;
+    }
+ }
+
+ ::ng-deep .success-alert div button span{
+    font-weight: bolder !important;
+    color: white;
+ }
+
+ .highlight{
+    background-color: red;
+ }
+
+ .text-alert {
+    color: rgb(226, 68, 68) !important;
+ }
+
+ 
+ .green-icon { color: green; } 
+ .green-icon svg { fill: green; }

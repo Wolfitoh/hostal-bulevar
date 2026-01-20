@@ -1,0 +1,51 @@
+<div class="flex-auto pt-0 text-gray-600">
+  <div class="bg-green-600 px-3 pt-5 pb-1">
+    <span class="text-[16px] text-white font-semibold">Agregar stock</span>
+    <p class="text-xs font-normal text-white leading-4">Llene el formulario para agregar stock a este producto.
+    </p>
+
+  </div>
+  <div class="md:px-5 px-1 pt-3 pb-5">
+    <form [formGroup]="productStockForm" #formDirective="ngForm" novalidate (ngSubmit)="onSubmit(formDirective)">
+      <div *ngIf="error$"
+        class="animate__animated animate__bounceIn flex p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg dark:bg-red-200 dark:text-red-800"
+        [ngClass]="{'animate__bounceOut': !error$ }" role="alert">
+        <i class="fa-solid fa-xmark fa-shake w-5 h-5 mr-3 pt-1 bg-red-700 text-center rounded-full text-white"></i>
+        <div>
+          <span class="font-medium">Datos erroneos, porfavor tener en cuenta:</span>
+          <ul *ngFor="let error of error$ " class="mt-1.5 ml-4 text-red-700 list-disc list-inside">
+            <li>{{error}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap mt-6 pr-2">
+        <mat-form-field class="w-6/12" appearance="fill">
+          <mat-label>Stock a agregar</mat-label>
+          <input type="number" matInput formControlName="addStock" [errorStateMatcher]="matcher"
+            placeholder="Ingresar Stock a agregar">
+          <mat-hint>Campo requerido (*)</mat-hint>
+          <mat-error *ngIf="this.productStockForm.get('addStock')?.errors?.['required']">
+            Stock obligatorio
+          </mat-error>
+        </mat-form-field>
+
+        <div class="w-6/12">
+          <div class="flex justify-center items-end mt-5">
+            <div *ngIf="updating$" class="load-row">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <button #submitButton *ngIf="!updating$" class="button-form-disabled" type="submit"
+              [ngClass]="{'button-form': !productStockForm.invalid}"
+              [disabled]="productStockForm.invalid && error$ == null">
+              <span class="text">Agregar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

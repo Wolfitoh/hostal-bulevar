@@ -1,0 +1,20 @@
+<div>
+  <mat-sidenav-container [hasBackdrop]="backdrop">
+    <mat-sidenav class="shadow-lg shadow-lime-400 items-center justify-between" [opened]="opened" [mode]="modevalue">
+      <app-sidebar></app-sidebar>
+    </mat-sidenav>
+    <mat-sidenav-content class="bg-yellow-50">
+      <mat-toolbar class="shadow-lg shadow-pink-200 rounded-b-lg">
+        <mat-toolbar-row class="bg-pink-500 place-content-between">
+          <button class="text-white" mat-button (click)="opened=!opened">
+            <mat-icon class="text-white">menu</mat-icon>
+          </button>
+          <app-menu-top-buttons-right></app-menu-top-buttons-right>
+        </mat-toolbar-row>
+      </mat-toolbar>
+      <div class="w-full contenedor">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

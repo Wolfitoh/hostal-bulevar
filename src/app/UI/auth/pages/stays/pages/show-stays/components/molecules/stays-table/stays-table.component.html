@@ -1,0 +1,138 @@
+<div class="flex-auto px-5 py-10 pt-0 text-gray-600">
+  <span class="text-[16px] text-gray-600 font-semibold">Lista de estancias</span>
+  <p class="text-xs font-normal leading-4">A continuación se muestra la lista de las estancias con las que cuenta el
+    hostal.</p>
+
+  <mat-form-field appearance="standard">
+    <mat-label>Buscar</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Ingrese lo que desea buscar" #input>
+  </mat-form-field>
+
+  <mat-progress-bar *ngIf="loading$ || deleting$" mode="indeterminate"></mat-progress-bar>
+  <div class="block">
+    <app-export-to-button></app-export-to-button>
+    <table mat-table [dataSource]="dataSource" matSortActive="state" matSortDirection="asc" matSort>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell style="font-weight: 800;" *matHeaderCellDef mat-sort-header> ID </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element"> {{row.id}} </td>
+      </ng-container>
+
+      <!-- Fecha inicio Column -->
+      <ng-container matColumnDef="start_day">
+        <th mat-header-cell style="font-weight: 800;" *matHeaderCellDef mat-sort-header> Inicio </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element"> {{row.start_day |
+          date: 'EEEE, d MMMM, y, h:mm:ss a'}}
+        </td>
+      </ng-container>
+
+      <!-- Fecha fin Column -->
+      <ng-container matColumnDef="finish_day">
+        <th mat-header-cell style="font-weight: 800;" *matHeaderCellDef mat-sort-header> Fin </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element"> {{row.finish_day |
+          date: 'EEEE, d MMMM, y, h:mm:ss a'}}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="state">
+        <th mat-header-cell style="font-weight: 800;" *matHeaderCellDef mat-sort-header> Estado </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element">
+          <div class="grid place-items-center h-full">
+            <div class="my-2 px-3 shadow-lg rounded-full items-center text-white" [ngClass]="{' shadow-lime-600 bg-green-700': !compararFechas(row.finish_day) && row.state != 'Terminada',
+            'shadow-pink-700 bg-pink-400': compararFechas(row.finish_day) || row.state == 'Terminada' }">
+              {{compararFechas(row.finish_day) || row.state == 'Terminada' ? 'Finalizada' : 'Activa'}} </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Habitación Column -->
+      <ng-container matColumnDef="room.id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Habitación </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row"> {{row.room.id}} </td>
+      </ng-container>
+
+      <!-- Pago Column -->
+      <ng-container matColumnDef="payment">
+        <th mat-header-cell *matHeaderCellDef> Pago </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row">
+          <div class="grid place-items-center h-full">
+            <div class="my-2 px-3 shadow-lg rounded-full items-center text-white" [ngClass]="{' shadow-lime-600 bg-green-700': row.payment != null,
+            'shadow-red-700 bg-red-400': row.payment == null}">
+              {{ row.payment != null ? 'Pagado' : 'No pagado'}}
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Creador Column -->
+      <ng-container matColumnDef="owner">
+        <th mat-header-cell *matHeaderCellDef> Creador </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row"> {{row.user.name + ' '+
+          row.user.lastname}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef> Acciones </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let i = index">
+          <div class="flex items-center justify-center">
+            <!-- <button class="bg-green-500 px-1.5 py-1.5 rounded-xl hover:bg-green-400 mr-[1px]"
+              style="border-color: rgb(17, 165, 165);">
+              <i class="fa-solid fa-pencil text-white"></i>
+            </button> -->
+            <button [disabled]="deleting$" (click)="onOpenViewModal(row)" mat-icon-button color="primary"
+              #tooltip="matTooltip" matTooltip="Ver estancia" matTooltipPosition="left">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button class="green-icon" *ngIf="!row.payment" (click)="payStay(row)" mat-icon-button #tooltip="matTooltip"
+              matTooltip="Pagar estancia" matTooltipPosition="left">
+              <mat-icon>payments</mat-icon>
+            </button>
+            <button color="warn" *ngIf="!compararFechas(row.finish_day) && row.state != 'Terminada'"
+              [matMenuTriggerFor]="menu" (click)="id= row.id; index= i" #menuTrigger mat-icon-button
+              #tooltip="matTooltip" matTooltip="Terminar estancia" matTooltipPosition="left">
+              <mat-icon>close</mat-icon>
+            </button>
+            <!-- <button [matMenuTriggerFor]="menu" #menuTrigger class="bg-red-600 px-1.5 py-1.5 rounded-xl hover:bg-red-400"
+              style="border-color: red" (click)="id= row.id; index= i">
+              <i class="fa-solid fa-trash text-white"></i>
+            </button> -->
+          </div>
+        </td>
+      </ng-container>
+
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- Row shown when there is no matching data. -->
+      <div *ngIf="dataSource.data.length > 0">
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            No hay resultados.
+          </td>
+        </tr>
+      </div>
+
+    </table>
+
+    <tr *ngIf="errorLoad$" class="flex mat-row justify-center items-center bg-white">
+      <td class="mat-cell grow border-td">{{errorLoad$}}</td>
+    </tr>
+
+    <mat-paginator [pageSizeOptions]="[9, 12, 15]"></mat-paginator>
+  </div>
+
+  <mat-menu class="" #menu="matMenu">
+    <div class="grid m-3 grid-cols-2 gap-2 content-center text-center items-center justify-center">
+      <span class="col-span-full text-[13px] text-gray-600 font-semibold">¿Desea finalizar esta estancia?</span>
+      <div class="items-center text-center">
+        <button class="text-gray-600 text-center text-[13px] font-normal hover:text-gray-400">Cancelar</button>
+      </div>
+      <div class="items-center text-center">
+        <button (click)="onFinalizeStay()"
+          class="text-red-600 text-center text-[13px] font-semibold hover:text-red-400">Finalizar</button>
+      </div>
+    </div>
+  </mat-menu>
+</div>

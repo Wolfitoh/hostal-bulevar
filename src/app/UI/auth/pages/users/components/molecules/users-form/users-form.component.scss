@@ -1,0 +1,23 @@
+mat-hint {
+    font-size: 11px;
+}
+
+mat-error {
+    font-size: 11.7px;
+}
+
+::ng-deep .success-alert{
+    background: rgba(106, 142, 35, 0.966);
+    color: rgba(255, 255, 255, 0.873);
+    span{
+        font-weight: 600 !important;
+    }
+    div button{
+        background: rgba(58, 78, 19, 0.361) !important;
+    }
+ }
+
+ ::ng-deep .success-alert div button span{
+    font-weight: bolder !important;
+    color: white;
+ }

@@ -1,0 +1,14 @@
+<mat-drawer-container class="h-full" hasBackdrop="true">
+  <mat-drawer class="lg:w-7/12 md:w-3/6 w-5/6" (openedChange)="onOpenedChange($event)" #sideNav mode="over"
+    [opened]="showModal" position="end">
+    <app-stay-detail-drawer></app-stay-detail-drawer>
+  </mat-drawer>
+  <mat-drawer-content class="bg-yellow-50">
+    <div class="static">
+      <app-header-block [icon]="'https://cdn.lordicon.com/gmzxduhd.json'" [tittle]="'Estancias'"></app-header-block>
+      <div class="mx-3">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

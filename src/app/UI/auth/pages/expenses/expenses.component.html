@@ -1,0 +1,18 @@
+<div class="static">
+  <app-header-block [icon]="'https://cdn.lordicon.com/nocovwne.json'" [tittle]="'Gastos'"></app-header-block>
+  <div class="mx-3">
+    <div class="w-full">
+      <div class="box">
+        <div class="grid place-items-center h-full mt-3 pb-7">
+          <p class="text-[18px] text-gray-600 font-semibold">¿Desea agregar un nuevo gasto?</p>
+          <app-expense-add-button></app-expense-add-button>
+        </div>
+      </div>
+    </div>
+    <div class="w-full mt-5">
+      <div class="box">
+        <app-expenses-table></app-expenses-table>
+      </div>
+    </div>
+  </div>
+</div>

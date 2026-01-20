@@ -1,0 +1,112 @@
+<div class="flex-auto px-5 py-10 pt-0 text-gray-600">
+  <span class="text-[16px] text-gray-600 font-semibold">Lista de usuarios</span>
+  <p class="text-xs font-normal leading-4">A continuación se muestra la lista de los usuarios que tienen acceso al
+    sistema.</p>
+
+  <mat-form-field appearance="standard">
+    <mat-label>Buscar</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Ingrese lo que desea buscar" #input>
+  </mat-form-field>
+
+  <mat-progress-bar *ngIf="loading$ || deleting$" mode="indeterminate"></mat-progress-bar>
+  <div class="block">
+    <table mat-table [dataSource]="dataSource" matSort>
+
+      <!-- Nombre Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell style="font-weight: 800;" *matHeaderCellDef mat-sort-header> Nombre </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let element"> {{row.name}} </td>
+      </ng-container>
+
+      <!-- Apellidos Column -->
+      <ng-container matColumnDef="lastname">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Apellidos </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row"> {{row.lastname}} </td>
+      </ng-container>
+
+      <!-- DNI Column -->
+      <ng-container matColumnDef="dni">
+        <th mat-header-cell *matHeaderCellDef> DNI </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row"> {{row.dni}} </td>
+      </ng-container>
+
+      <!-- Rol Column -->
+      <ng-container matColumnDef="rol">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Rol </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row">
+          {{row.type.name}}
+        </td>
+      </ng-container>
+
+      <!-- User Column -->
+      <ng-container matColumnDef="user">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Usuario </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row"> {{row.user}} </td>
+      </ng-container>
+
+      <!-- Email Column -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef> Correo </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row"> {{row.email}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef> Acciones </th>
+        <td class="animate__animated animate__bounceIn" mat-cell *matCellDef="let row; let i = index">
+          <div class="flex items-center justify-center">
+            <!-- <button class="bg-green-500 px-1.5 py-1.5 rounded-xl hover:bg-green-400 mr-[1px]"
+              style="border-color: rgb(17, 165, 165);">
+              <i class="fa-solid fa-pencil text-white"></i>
+            </button> -->
+            <button [disabled]="deleting$" (click)="onEdit(row)" mat-icon-button color="primary" #tooltip="matTooltip"
+              matTooltip="Editar usuario" matTooltipPosition="left">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button [disabled]="deleting$" [matMenuTriggerFor]="menu" (click)="id= row.uuid; index= i" #menuTrigger
+              mat-icon-button color="warn" #tooltip="matTooltip" matTooltip="Eliminar usuario"
+              matTooltipPosition="left">
+              <mat-icon>delete</mat-icon>
+            </button>
+            <!-- <button [matMenuTriggerFor]="menu" #menuTrigger class="bg-red-600 px-1.5 py-1.5 rounded-xl hover:bg-red-400"
+              style="border-color: red" (click)="id= row.id; index= i">
+              <i class="fa-solid fa-trash text-white"></i>
+            </button> -->
+          </div>
+        </td>
+      </ng-container>
+
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- Row shown when there is no matching data. -->
+      <div *ngIf="dataSource.data.length > 0">
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            No hay resultados.
+          </td>
+        </tr>
+      </div>
+
+    </table>
+
+    <tr *ngIf="errorLoad$" class="flex mat-row justify-center items-center bg-white">
+      <td class="mat-cell grow border-td">{{errorLoad$}}</td>
+    </tr>
+
+    <mat-paginator [pageSizeOptions]="[8, 10, 15]"></mat-paginator>
+  </div>
+
+  <mat-menu class="" #menu="matMenu">
+    <div class="grid m-3 grid-cols-2 gap-2 content-center text-center items-center justify-center">
+      <span class="col-span-full text-[13px] text-gray-600 font-semibold">¿Desea eliminar a este usuario?</span>
+      <div class="items-center text-center">
+        <button class="text-gray-600 text-center text-[13px] font-normal hover:text-gray-400">Cancelar</button>
+      </div>
+      <div class="items-center text-center">
+        <button (click)="onDelete()"
+          class="text-red-600 text-center text-[13px] font-semibold hover:text-red-400">Eliminar</button>
+      </div>
+    </div>
+  </mat-menu>
+</div>

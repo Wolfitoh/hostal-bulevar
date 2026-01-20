@@ -1,0 +1,183 @@
+<div>
+  <div *ngIf="showModal" #modal [ngClass]="{'animate__animated animate__bounceIn': showModal}"
+    class="overflow-x-hidden overflow-y-auto p-2 fixed inset-0 z-50 outline-none focus:outline-none justify-center items-center flex">
+    <div class="relative xl:w-4/12 lg:w-7/12 sm:w-11/12 w-full my-auto">
+      <!--content-->
+      <div class="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+        <!--header-->
+        <div
+          class="form-edit flex items-start text-left justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+          <div class="">
+            <span class="text-[24px] font-semibold text-white">Modificar usuario</span>
+            <p class="text-xs text-white  font-normal leading-3">Llene el formulario para modificar un usuario.
+            </p>
+          </div>
+
+          <button
+            class="p-1 ml-2 bg-transparent border-0 text-white  float-right text-3xl leading-none font-semibold outline-none focus:outline-none"
+            (click)="toggleModal()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <!--body-->
+        <div class="flex-auto px-5 py-10 pt-0 text-gray-600 text-base">
+          <form [formGroup]="userForm" #formDirective="ngForm" novalidate (ngSubmit)="onSubmit(formDirective)">
+
+            <div class="mt-6">
+              <app-alert-error *ngIf="error$" [error]='error$'></app-alert-error>
+            </div>
+            <input formControlName="uuid" type="hidden">
+
+            <div class="flex flex-wrap mt-6">
+              <mat-form-field class="w-6/12 pr-2" appearance="fill">
+                <mat-label>Nombres</mat-label>
+                <input type="text" matInput formControlName="nombre" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar nombres">
+                <mat-hint>Campo requerido (*)</mat-hint>
+                <mat-error *ngIf="this.userForm.get('nombre')?.errors?.['required']">
+                  Nombres obligatorios
+                </mat-error>
+                <mat-error
+                  *ngIf="this.userForm.get('nombre')?.errors?.['minlength'] && !this.userForm.get('nombre')?.errors?.['required']">
+                  Ingresar mínimo 3 caracteres
+                </mat-error>
+                <mat-error
+                  *ngIf="this.userForm.get('nombre')?.errors?.['maxlength'] && !this.userForm.get('nombre')?.errors?.['required']">
+                  Ingresar máximo 40 caracteres
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field class="w-6/12 pl-2" appearance="fill">
+                <mat-label>Apellidos</mat-label>
+                <input type="text" matInput formControlName="apellidos" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar apellidos">
+                <mat-hint>Campo requerido (*)</mat-hint>
+                <mat-error *ngIf="this.userForm.get('apellidos')?.errors?.['required']">
+                  Apellidos obligatorios
+                </mat-error>
+                <mat-error
+                  *ngIf="this.userForm.get('apellidos')?.errors?.['minlength'] && !this.userForm.get('apellidos')?.errors?.['required']">
+                  Ingresar mínimo 7 caracteres
+                </mat-error>
+              </mat-form-field>
+              <mat-error
+                *ngIf="this.userForm.get('apellidos')?.errors?.['maxlength'] && !this.userForm.get('apellidos')?.errors?.['required']">
+                Ingresar máximo 60 caracteres
+              </mat-error>
+            </div>
+
+            <div class="flex flex-wrap mt-6">
+              <mat-form-field class="w-6/12 pr-2" appearance="fill">
+                <mat-label>DNI</mat-label>
+                <input type="text" matInput formControlName="dni" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar DNI">
+                <mat-hint>Campo requerido (*)</mat-hint>
+                <mat-error *ngIf="this.userForm.get('dni')?.errors?.['required']">
+                  DNI obligatorio
+                </mat-error>
+                <mat-error
+                  *ngIf="this.userForm.get('dni')?.errors?.['minlength'] && !this.userForm.get('dni')?.errors?.['required']">
+                  Ingresar 8 caracteres
+                </mat-error>
+                <mat-error
+                  *ngIf="this.userForm.get('dni')?.errors?.['maxlength'] && !this.userForm.get('dni')?.errors?.['required']">
+                  Ingresar 8 caracteres
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field class="w-6/12 pl-2" appearance="fill">
+                <mat-label>Correo</mat-label>
+                <input type="text" matInput formControlName="email" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar email">
+                <mat-hint>Campo requerido (*)</mat-hint>
+                <mat-error *ngIf="this.userForm.get('email')?.errors?.['required']">
+                  Correo obligatorio
+                </mat-error>
+                <mat-error
+                  *ngIf="this.userForm.get('email')?.errors?.['email'] && !this.userForm.get('email')?.errors?.['required']">
+                  Ingresar un correo válido
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="flex flex-wrap mt-6 pr-2">
+              <mat-form-field class="w-6/12" appearance="fill">
+                <mat-label>Usuario</mat-label>
+                <input type="text" matInput formControlName="usuario" [errorStateMatcher]="matcher"
+                  placeholder="Ingresar Usuario">
+                <mat-hint>Campo requerido (*)</mat-hint>
+                <mat-error *ngIf="this.userForm.get('usuario')?.errors?.['required']">
+                  Usuario obligatorio
+                </mat-error>
+                <mat-error
+                  *ngIf="this.userForm.get('usuario')?.errors?.['minlength'] && !this.userForm.get('usuario')?.errors?.['required']">
+                  Ingresar mínimo 6 caracteres
+                </mat-error>
+                <mat-error
+                  *ngIf="this.userForm.get('usuario')?.errors?.['maxlength'] && !this.userForm.get('usuario')?.errors?.['required']">
+                  Máximo 16 caracteres
+                </mat-error>
+              </mat-form-field>
+
+              <div class="w-6/12 -mt-1 pl-3">
+                <div class="mb-3">
+                  <mat-form-field class="w-full" appearance="outline">
+                    <mat-label class="text-normal">Tipo de Usuario</mat-label>
+                    <mat-select formControlName="rol" name="tipoUsuario">
+                      <mat-option *ngFor="let tipoU of tipoUsuario" [value]="tipoU.value">
+                        {{tipoU.viewValue}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-hint>Campo requerido (*)</mat-hint>
+                    <mat-error *ngIf="this.userForm.get('rol')?.errors?.['required']">
+                      Seleccionar un tipo de usaurio
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap mt-3 mb-5 pr-2">
+              <div class="w-6/12">
+                <mat-form-field class="w-full" appearance="fill">
+                  <mat-label>Password</mat-label>
+                  <input matInput formControlName="contrasena" [type]="showPassword ? 'text' : 'password'"
+                    autocomplete="off" name="password">
+                  <mat-icon class="text-pink-700 cursor-pointer" matSuffix (click)="showPassword = !showPassword">
+                    {{showPassword?'visibility_off':'visibility'}}
+                  </mat-icon>
+                  <mat-hint>Campo requerido (*)</mat-hint>
+                  <mat-error *ngIf="this.userForm.get('contrasena')?.errors?.['required']">
+                    Contraseña obligatoria
+                  </mat-error>
+                  <mat-error
+                    *ngIf="this.userForm.get('contrasena')?.errors?.['minlength'] && !this.userForm.get('contrasena')?.errors?.['required']">
+                    Mínimo 6 caracteres
+                  </mat-error>
+                  <mat-error
+                    *ngIf="this.userForm.get('contrasena')?.errors?.['maxlength'] && !this.userForm.get('contrasena')?.errors?.['required']">
+                    Máximo 20 caracteres
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center pt-6 border-t border-solid border-slate-200 rounded-b">
+              <div *ngIf="updating$" class="load-row">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <button #submitButton *ngIf="!updating$" class="button-form-disabled" type="submit"
+                [ngClass]="{'button-form': !userForm.invalid}" [disabled]="userForm.invalid && error$ != null">
+                <span class="text">Guardar</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="showModal" class="opacity-25 fixed inset-0 z-40 bg-black"></div>
+</div>

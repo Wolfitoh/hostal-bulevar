@@ -1,0 +1,75 @@
+<div class="px-5 py-10 pt-0 text-gray-600">
+  <form [formGroup]="productForm" #formDirective="ngForm" novalidate (ngSubmit)="onSubmit(formDirective)">
+    <span class="text-[16px] text-gray-600 font-semibold">Registrar nuevo producto</span>
+    <p class="text-xs font-normal leading-4">Llene el formulario para agregar un nuevo producto al sistema.</p>
+
+    <app-alert-error *ngIf="error$" [error]='error$'></app-alert-error>
+
+    <div class="flex flex-wrap mt-6">
+      <mat-form-field class="w-full" appearance="fill">
+        <mat-label>Nombre</mat-label>
+        <input type="text" matInput formControlName="name" [errorStateMatcher]="matcher" placeholder="Ingresar nombres">
+        <mat-hint>Campo requerido (*)</mat-hint>
+        <mat-error *ngIf="this.productForm.get('name')?.errors?.['required']">
+          Nombre obligatorio
+        </mat-error>
+        <mat-error
+          *ngIf="this.productForm.get('name')?.errors?.['minlength'] && !this.productForm.get('name')?.errors?.['required']">
+          Ingresar mínimo 3 caracteres
+        </mat-error>
+        <mat-error
+          *ngIf="this.productForm.get('name')?.errors?.['maxlength'] && !this.productForm.get('name')?.errors?.['required']">
+          Ingresar máximo 60 caracteres
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="flex flex-wrap mt-6">
+      <mat-form-field class="w-full pr-2" appearance="fill">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput formControlName="description" [errorStateMatcher]="matcher"
+          placeholder="Ingresar Descripción"></textarea>
+        <mat-hint>Campo opcional</mat-hint>
+        <mat-error
+          *ngIf="this.productForm.get('description')?.errors?.['maxlength'] && !this.productForm.get('description')?.errors?.['required']">
+          Solo se pueden ingresar 300 caracteres como máximo
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="flex flex-wrap mt-6 pr-2">
+      <mat-form-field class="w-6/12 pr-2" appearance="fill">
+        <mat-label>Precio</mat-label>
+        <input type="number" matInput formControlName="price" [errorStateMatcher]="matcher"
+          placeholder="Ingresar Precio">
+        <mat-hint>Campo requerido (*)</mat-hint>
+        <mat-error *ngIf="this.productForm.get('price')?.errors?.['required']">
+          Precio obligatorio
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="w-6/12" appearance="fill">
+        <mat-label>Stock</mat-label>
+        <input type="number" matInput formControlName="stock" [errorStateMatcher]="matcher"
+          placeholder="Ingresar Stock">
+        <mat-hint>Campo requerido (*)</mat-hint>
+        <mat-error *ngIf="this.productForm.get('stock')?.errors?.['required']">
+          Stock obligatorio
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="flex justify-end items-end">
+      <div *ngIf="creating$" class="load-row">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <button #submitButton *ngIf="!creating$" class="button-form-disabled" type="submit"
+        [ngClass]="{'button-form': !productForm.invalid}" [disabled]="productForm.invalid && error$ == null">
+        <span class="text">Registrar</span>
+      </button>
+    </div>
+  </form>
+</div>

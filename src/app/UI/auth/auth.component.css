@@ -1,0 +1,16 @@
+mat-sidenav-container {
+    height: 100vh;
+}
+
+mat-sidenav {
+    width: 250px;
+}
+
+mat-toolbar {
+    min-height: 56px !important;
+    height: 56px !important;
+}
+
+.contenedor {
+    height: calc(100vh - 56px);
+}

@@ -1,0 +1,18 @@
+<div class="static">
+  <app-header-block [icon]="'https://cdn.lordicon.com/wxnxiano.json'" [tittle]="'Ventas'"></app-header-block>
+  <div class="mx-3">
+    <div class="w-full">
+      <div class="box">
+        <div class="grid place-items-center h-full mt-3 pb-7">
+          <p class="text-[18px] text-gray-600 font-semibold">¿Desea agregar una nueva venta?</p>
+          <app-sale-add-button></app-sale-add-button>
+        </div>
+      </div>
+    </div>
+    <div class="w-full mt-5">
+      <div class="box">
+        <app-sales-table></app-sales-table>
+      </div>
+    </div>
+  </div>
+</div>
